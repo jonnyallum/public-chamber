@@ -1,0 +1,33 @@
+{
+  "name": "public-chamber",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A real-time civic platform connecting the British public with Parliament",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "build": "pnpm --filter web build",
+    "start": "pnpm --filter web start",
+    "lint": "pnpm --filter web lint",
+    "test": "pnpm --filter web test",
+    "type-check": "pnpm --filter web type-check",
+    "db:reset": "supabase db reset",
+    "db:migrate": "supabase db push",
+    "db:types": "supabase gen types typescript --local > packages/types/database.ts"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.4.0",
+    "prettier": "^3.3.0",
+    "eslint": "^8.57.0"
+  },
+  "packageManager": "pnpm@9.0.0"
+}
